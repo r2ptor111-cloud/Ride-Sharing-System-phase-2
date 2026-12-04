@@ -16,7 +16,8 @@ Trees**, so searches, insertions and removals cost O(h), where h is the height o
 | `report/CSC212_Phase2_Report.pdf` | The report: class diagram, complexity, BSTs inside BSTs, real tree shapes, time-slot proof |
 | `report/CSC212_Phase2_Report.docx` | Editable version of the report |
 | `report/classdiagram.png` | Class diagram (generated from `classdiagram.dot` with Graphviz) |
-| `test/SystemTest.java` | Our self-check (not part of the submission; uses `java.util` for a reference model) |
+| `test/` | `DemoTest` (automatic menu demo) and `SystemTest` (random self-check); not part of the submission |
+| `run_tests.bat`, `run_menu.bat`, `run_menu_balanced.bat` | Double-click on Windows to test or run |
 
 ## Design in short
 
@@ -93,16 +94,30 @@ Date/times are entered as `MM/DD/YYYY HH:MM`.
 The ID indexes are chains with normal loading because the IDs arrive in increasing order;
 the report (question 3) explains this and the balanced loading.
 
-## Testing
+## Testing (the easy way)
+
+On Windows, **double-click `run_tests.bat`**. It compiles everything and runs two tests:
+
+1. **`test/DemoTest.java`**: types a full menu session into `Main` for you (all 12 options:
+   searches, schedules, adding riders and rides, an overlapping ride, a ride that starts exactly
+   when another ends, cancel, cascading remove, ...) and prints `[PASS]` / `[FAIL]` for each of
+   28 steps.
+2. **`test/SystemTest.java`**: 20,000 random operations compared with a simple reference model.
+
+You should see `ALL 28 DEMO STEPS PASSED` and `ALL CHECKS PASSED`.
+
+To use the menu yourself, double-click **`run_menu.bat`** (or **`run_menu_balanced.bat`** for the bonus).
+
+From a terminal instead:
 
 ```bash
 javac -d out src/*.java
-javac -d test-out -cp out test/SystemTest.java
-java -cp out:test-out SystemTest     # on Windows use ; instead of :
+javac -d test-out -cp out test/DemoTest.java test/SystemTest.java
+java -cp out:test-out DemoTest       # on Windows use "out;test-out"
+java -cp out:test-out SystemTest
 ```
 
-It runs 20,000 random operations against a simple reference model and compares every query;
-all checks pass.
+The tests are not part of the LMS submission (`SystemTest` uses `java.util` for its reference model).
 
 ## Team
 
