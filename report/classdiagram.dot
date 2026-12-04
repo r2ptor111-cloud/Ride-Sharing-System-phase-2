@@ -1,0 +1,58 @@
+digraph G {
+  graph [rankdir=BT, splines=ortho, nodesep=0.35, ranksep=0.55, fontname="Helvetica", dpi=200, pad=0.2];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=8.5, color="#333333"];
+
+  // ---------- interfaces (italic header)
+  IBST [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>IBST&lt;K,T&gt;</b></td></tr><tr><td align="left" balign="left">empty() size() findKey(K) retrieve()<br/>insert(K,T) removeKey(K) inOrder()<br/>rangeSearch(K,K) height() nbKeyComp(K)</td></tr></table>>];
+  BST [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>BST&lt;K extends Comparable&lt;K&gt;,T&gt;</b></td></tr><tr><td align="left" balign="left">- root, current: BSTNode&lt;K,T&gt;<br/>- count: int</td></tr></table>>];
+  BSTNode [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>BSTNode&lt;K,T&gt;</b></td></tr><tr><td align="left" balign="left">key: K, data: T<br/>left, right</td></tr></table>>];
+  ITimeSlot [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>ITimeSlot</b></td></tr><tr><td align="left">getStart() getEnd() compareTo()</td></tr></table>>];
+  TimeSlot [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>TimeSlot</b></td></tr><tr><td align="left" balign="left">- start, end: IDateTime<br/>overlap ⇒ compareTo = 0</td></tr></table>>];
+  IDateTime [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>IDateTime</b></td></tr></table>>];
+  DateTime [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>DateTime</b></td></tr><tr><td align="left">year, month, day, hour, minute</td></tr></table>>];
+
+  IPerson [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>IPerson</b></td></tr><tr><td align="left">getSchedule(): IBST&lt;ITimeSlot,IRide&gt;</td></tr></table>>];
+  IRider [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>IRider</b></td></tr></table>>];
+  IDriver [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>IDriver</b></td></tr></table>>];
+  Person [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b><i>Person</i></b> (abstract)</td></tr><tr><td align="left" balign="left">- id, name, phoneNumber<br/>- schedule: IBST&lt;ITimeSlot,IRide&gt;</td></tr></table>>];
+  Rider [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>Rider</b></td></tr><tr><td align="left">- email, homeCity</td></tr></table>>];
+  Driver [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>Driver</b></td></tr><tr><td align="left">- vehiclePlate, vehicleType</td></tr></table>>];
+  VehicleType [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef7ee"><tr><td><i>«enum»</i></td></tr><tr><td><b>VehicleType</b></td></tr></table>>];
+
+  IRide [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>IRide</b></td></tr></table>>];
+  IPrivateRide [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>IPrivateRide</b></td></tr></table>>];
+  ISharedRide [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>ISharedRide</b></td></tr></table>>];
+  Ride [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b><i>Ride</i></b> (abstract)</td></tr><tr><td align="left" balign="left">- rideId, pickupLocation, dropoffLocation<br/>- timeSlot: ITimeSlot, driver: IDriver</td></tr></table>>];
+  PrivateRide [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>PrivateRide</b></td></tr><tr><td align="left">- rider: IRider</td></tr></table>>];
+  SharedRide [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>SharedRide</b></td></tr><tr><td align="left">- participants: IBST&lt;Integer,IRider&gt;</td></tr></table>>];
+
+  IRSS [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>IRideSharingSystem</b></td></tr></table>>];
+  RSS [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>RideSharingSystem</b></td></tr><tr><td align="left" balign="left">- ridersById: IBST&lt;Integer,IRider&gt;<br/>- ridersByName, ridersByHomeCity:<br/>     IBST&lt;String, IBST&lt;Integer,IRider&gt;&gt;<br/>- driversById: IBST&lt;Integer,IDriver&gt;<br/>- driversByPlate: IBST&lt;String,IDriver&gt;<br/>- driversByVehicleType:<br/>     IBST&lt;VehicleType, IBST&lt;Integer,IDriver&gt;&gt;<br/>- ridesById: IBST&lt;Integer,IRide&gt;<br/>- ridesByPickupLocation:<br/>     IBST&lt;String, IBST&lt;Integer,IRide&gt;&gt;<br/>- ridesByPickupTime:<br/>     IBST&lt;IDateTime, IBST&lt;Integer,IRide&gt;&gt;<br/>- nextRideId: int</td></tr></table>>];
+  IndexName [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef7ee"><tr><td><i>«enum»</i></td></tr><tr><td><b>IndexName</b></td></tr></table>>];
+  Main [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>Main</b></td></tr><tr><td align="left">command-line menu (all I/O)</td></tr></table>>];
+  LinkedList [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>LinkedList&lt;T&gt;</b> (results only)</td></tr></table>>];
+  List [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf3e1"><tr><td><i>«interface»</i></td></tr><tr><td><b>List&lt;T&gt;</b></td></tr></table>>];
+  NodeT [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e8eefc"><tr><td><b>Node&lt;T&gt;</b></td></tr></table>>];
+
+  // realization (dashed, empty arrow) and inheritance (solid, empty arrow)
+  edge [arrowhead=empty];
+  BST -> IBST [style=dashed]; TimeSlot -> ITimeSlot [style=dashed]; DateTime -> IDateTime [style=dashed];
+  Person -> IPerson [style=dashed]; IRider -> IPerson; IDriver -> IPerson;
+  Rider -> Person; Driver -> Person; Rider -> IRider [style=dashed]; Driver -> IDriver [style=dashed];
+  Ride -> IRide [style=dashed]; IPrivateRide -> IRide; ISharedRide -> IRide;
+  PrivateRide -> Ride; SharedRide -> Ride; PrivateRide -> IPrivateRide [style=dashed]; SharedRide -> ISharedRide [style=dashed];
+  RSS -> IRSS [style=dashed]; LinkedList -> List [style=dashed];
+  // composition / association
+  edge [arrowhead=open, style=solid];
+  BSTNode -> BST [arrowhead=diamond, label="nodes"];
+  NodeT -> LinkedList [arrowhead=diamond];
+  Main -> RSS [label="uses"];
+  RSS -> BST [label="9 indexes"];
+  RSS -> IndexName [style=dashed];
+  Person -> BST [label="schedule", style=dashed];
+  SharedRide -> BST [label="participants", style=dashed];
+  Ride -> ITimeSlot; Ride -> IDriver; PrivateRide -> IRider;
+  TimeSlot -> IDateTime;
+  Driver -> VehicleType;
+}
