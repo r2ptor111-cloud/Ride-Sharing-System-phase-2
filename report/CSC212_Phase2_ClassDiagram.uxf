@@ -1,0 +1,1058 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>90</x>
+      <y>130</y>
+      <w>230</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>«interface»
+IRider
+--
++getEmail(): String
++getHomeCity(): String
++compareTo(other: IRider): int
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>40</x>
+      <y>430</y>
+      <w>340</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>Rider
+--
+-email: String [readOnly]
+-homeCity: String [readOnly]
+--
++Rider(id: int, name: String, email: String,
+        phoneNumber: String, homeCity: String)
++getEmail(): String
++getHomeCity(): String
++compareTo(other: IRider): int
++toString(): String
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>460</x>
+      <y>130</y>
+      <w>310</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>«interface»
+IPerson
+--
++getId(): int
++getName(): String
++getPhoneNumber(): String
++setPhoneNumber(phoneNumber: String): void
++getSchedule(): IBST&lt;ITimeSlot, IRide&gt;
++toString(): String
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>430</x>
+      <y>430</y>
+      <w>380</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>/Person/
+--
+-id: int [readOnly]
+-name: String [readOnly]
+-phoneNumber: String
+-schedule: IBST&lt;ITimeSlot, IRide&gt; [readOnly]
+--
+#Person(id: int, name: String, phoneNumber: String)
++getId(): int
++getName(): String
++getPhoneNumber(): String
++setPhoneNumber(phoneNumber: String): void
+_-checkPhone(phoneNumber: String): void_
++getSchedule(): IBST&lt;ITimeSlot, IRide&gt;
+/+toString(): String/
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>940</x>
+      <y>130</y>
+      <w>240</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>«interface»
+IDriver
+--
++getVehiclePlate(): String
++getVehicleType(): VehicleType
++compareTo(other: IDriver): int
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>860</x>
+      <y>430</y>
+      <w>410</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>Driver
+--
+-vehiclePlate: String [readOnly]
+-vehicleType: VehicleType [readOnly]
+--
++Driver(id: int, name: String, phoneNumber: String,
+        vehiclePlate: String, vehicleType: VehicleType)
+_-validPlate(plate: String): boolean_
++getVehiclePlate(): String
++getVehicleType(): VehicleType
++compareTo(other: IDriver): int
++toString(): String
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1440</x>
+      <y>130</y>
+      <w>150</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>«interface»
+IPrivateRide
+--
++getRider(): IRider
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1320</x>
+      <y>430</y>
+      <w>390</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>PrivateRide
+--
+-rider: IRider [readOnly]
+--
++PrivateRide(rideId: int, pickupLocation: String,
+        dropoffLocation: String, timeSlot: ITimeSlot,
+        rider: IRider, driver: IDriver)
++getRider(): IRider
++hasRider(riderId: int): boolean
++toString(): String
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1830</x>
+      <y>130</y>
+      <w>240</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>«interface»
+IRide
+--
++getRideId(): int
++getPickupLocation(): String
++getDropoffLocation(): String
++getTimeSlot(): ITimeSlot
++getDriver(): IDriver
++hasRider(riderId: int): boolean
++toString(): String
++compareTo(other: IRide): int
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1760</x>
+      <y>430</y>
+      <w>390</w>
+      <h>280</h>
+    </coordinates>
+    <panel_attributes>/Ride/
+--
+-rideId: int [readOnly]
+-pickupLocation: String [readOnly]
+-dropoffLocation: String [readOnly]
+-timeSlot: ITimeSlot [readOnly]
+-driver: IDriver [readOnly]
+--
+#Ride(rideId: int, pickupLocation: String,
+        dropoffLocation: String, timeSlot: ITimeSlot,
+        driver: IDriver)
++getRideId(): int
++getPickupLocation(): String
++getDropoffLocation(): String
++getTimeSlot(): ITimeSlot
++getDriver(): IDriver
+/+hasRider(riderId: int): boolean/
++compareTo(other: IRide): int
+#baseString(): String
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2220</x>
+      <y>130</y>
+      <w>340</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>«interface»
+ISharedRide
+--
++getParticipants(): LinkedList&lt;IRider&gt;
++addParticipant(rider: IRider): boolean
++removeParticipantById(riderId: int): boolean
++isEmpty(): boolean
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2200</x>
+      <y>430</y>
+      <w>390</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>SharedRide
+--
+-participants: IBST&lt;Integer, IRider&gt; [readOnly]
+--
++SharedRide(rideId: int, pickupLocation: String,
+        dropoffLocation: String, timeSlot: ITimeSlot,
+        driver: IDriver)
++getParticipants(): LinkedList&lt;IRider&gt;
++addParticipant(rider: IRider): boolean
++removeParticipantById(riderId: int): boolean
++isEmpty(): boolean
++hasRider(riderId: int): boolean
++toString(): String
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2670</x>
+      <y>130</y>
+      <w>250</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>«interface»
+ITimeSlot
+--
++getStart(): IDateTime
++getEnd(): IDateTime
++compareTo(other: ITimeSlot): int
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2640</x>
+      <y>430</y>
+      <w>320</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>TimeSlot
+--
+-start: IDateTime [readOnly]
+-end: IDateTime [readOnly]
+--
++TimeSlot(start: IDateTime, end: IDateTime)
++getStart(): IDateTime
++getEnd(): IDateTime
++compareTo(other: ITimeSlot): int
++toString(): String
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3080</x>
+      <y>130</y>
+      <w>250</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>«interface»
+IDateTime
+--
++getYear(): int
++getMonth(): int
++getDay(): int
++getHour(): int
++getMinute(): int
++format(): String
++compareTo(other: IDateTime): int
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3010</x>
+      <y>430</y>
+      <w>390</w>
+      <h>300</h>
+    </coordinates>
+    <panel_attributes>DateTime
+--
+-year: int [readOnly]
+-month: int [readOnly]
+-day: int [readOnly]
+-hour: int [readOnly]
+-minute: int [readOnly]
+--
++DateTime(year: int, month: int, day: int, hour: int,
+        minute: int)
+_-daysInMonth(year: int, month: int): int_
+_+parse(text: String): DateTime_
++getYear(): int
++getMonth(): int
++getDay(): int
++getHour(): int
++getMinute(): int
++format(): String
++compareTo(other: IDateTime): int
++toString(): String
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>40</x>
+      <y>870</y>
+      <w>330</w>
+      <h>200</h>
+    </coordinates>
+    <panel_attributes>«interface»
+IBST&lt;K,T&gt;
+--
++empty(): boolean
++size(): int
++findKey(key: K): boolean
++retrieve(): T
++insert(key: K, data: T): boolean
++removeKey(key: K): boolean
++inOrder(): LinkedList&lt;T&gt;
++rangeSearch(low: K, high: K): LinkedList&lt;T&gt;
++height(): int
++nbKeyComp(key: K): int
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>470</x>
+      <y>870</y>
+      <w>410</w>
+      <h>310</h>
+    </coordinates>
+    <panel_attributes>BST&lt;K,T&gt;
+--
+-root: BSTNode&lt;K, T&gt;
+-current: BSTNode&lt;K, T&gt;
+-count: int
+--
++BST()
++empty(): boolean
++size(): int
++findKey(key: K): boolean
++retrieve(): T
++insert(key: K, data: T): boolean
++removeKey(key: K): boolean
++inOrder(): LinkedList&lt;T&gt;
+-inOrder(p: BSTNode&lt;K, T&gt;, result: LinkedList&lt;T&gt;): void
++rangeSearch(low: K, high: K): LinkedList&lt;T&gt;
+-rangeSearch(p: BSTNode&lt;K, T&gt;, low: K, high: K,
+        result: LinkedList&lt;T&gt;): void
++height(): int
+-height(p: BSTNode&lt;K, T&gt;): int
++nbKeyComp(key: K): int
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>980</x>
+      <y>870</y>
+      <w>340</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>BSTNode&lt;K,T&gt;
+--
++key: K
++data: T
++left: BSTNode&lt;K, T&gt;
++right: BSTNode&lt;K, T&gt;
+--
++BSTNode(key: K, data: T)
++BSTNode(key: K, data: T, left: BSTNode&lt;K, T&gt;,
+        right: BSTNode&lt;K, T&gt;)
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1420</x>
+      <y>870</y>
+      <w>190</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>«enumeration»
+IndexName
+--
+RIDERS_BY_ID
+RIDERS_BY_NAME
+RIDERS_BY_HOME_CITY
+DRIVERS_BY_ID
+DRIVERS_BY_PLATE
+DRIVERS_BY_VEHICLE_TYPE
+RIDES_BY_ID
+RIDES_BY_PICKUP_LOCATION
+RIDES_BY_PICKUP_TIME
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1710</x>
+      <y>870</y>
+      <w>150</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>«interface»
+List&lt;T&gt;
+--
++findFirst(): void
++findNext(): void
++retrieve(): T
++update(e: T): void
++insert(e: T): void
++remove(): void
++full(): boolean
++empty(): boolean
++last(): boolean
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1960</x>
+      <y>870</y>
+      <w>170</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>LinkedList&lt;T&gt;
+--
+-head: Node&lt;T&gt;
+-current: Node&lt;T&gt;
+--
++LinkedList()
++empty(): boolean
++last(): boolean
++full(): boolean
++findFirst(): void
++findNext(): void
++retrieve(): T
++update(e: T): void
++insert(val: T): void
++remove(): void
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2230</x>
+      <y>870</y>
+      <w>220</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>Node&lt;T&gt;
+--
++data: T
++next: Node&lt;T&gt;
+--
++Node()
++Node(val: T)
++getData(): T
++setData(data: T): void
++getNext(): Node&lt;T&gt;
++setNext(next: Node&lt;T&gt;): void
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>880</x>
+      <y>660</y>
+      <w>110</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>«enumeration»
+VehicleType
+--
+SEDAN
+LUXURY_SEDAN
+SUV
+VAN
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>40</x>
+      <y>1330</y>
+      <w>400</w>
+      <h>310</h>
+    </coordinates>
+    <panel_attributes>Main
+--
+_-input: Scanner_
+_-system: RideSharingSystem_
+--
+_+main(args: String[]): void_
+_-printLoaded(file: String, what: String, n: int): void_
+_-printMenu(): void_
+_-runOption(choice: int): void_
+_-showSchedule(): void_
+_-showIndexes(): void_
+_-minHeight(n: int): int_
+_-addRider(): void_
+_-addRide(): void_
+_-readLine(prompt: String): String_
+_-readInt(prompt: String): int_
+_-readIds(prompt: String): int[]_
+_-readDateTime(prompt: String): IDateTime_
+_-readTimeSlot(): ITimeSlot_
+_-readVehicleType(): VehicleType_
+_-printList(list: LinkedList&lt;T&gt;): void_
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>560</x>
+      <y>1330</y>
+      <w>550</w>
+      <h>970</h>
+    </coordinates>
+    <panel_attributes>RideSharingSystem
+--
+-ridersById: IBST&lt;Integer, IRider&gt; [readOnly]
+-ridersByName: IBST&lt;String, IBST&lt;Integer, IRider&gt;&gt; [readOnly]
+-ridersByHomeCity: IBST&lt;String, IBST&lt;Integer, IRider&gt;&gt; [readOnly]
+-driversById: IBST&lt;Integer, IDriver&gt; [readOnly]
+-driversByPlate: IBST&lt;String, IDriver&gt; [readOnly]
+-driversByVehicleType: IBST&lt;VehicleType, IBST&lt;Integer, IDriver&gt;&gt; [readOnly]
+-ridesById: IBST&lt;Integer, IRide&gt;
+-ridesByPickupLocation: IBST&lt;String, IBST&lt;Integer, IRide&gt;&gt; [readOnly]
+-ridesByPickupTime: IBST&lt;IDateTime, IBST&lt;Integer, IRide&gt;&gt; [readOnly]
+-nextRideId: int
+-balancedLoading: boolean
+--
++RideSharingSystem()
++setBalancedLoading(balanced: boolean): void
+_-addToGroup(index: IBST&lt;K, IBST&lt;Integer, T&gt;&gt;, key: K, id: int,_
+_        obj: T): void_
+_-removeFromGroup(index: IBST&lt;K, IBST&lt;Integer, T&gt;&gt;, key: K,_
+_        id: int): void_
+_-getGroup(index: IBST&lt;K, IBST&lt;Integer, T&gt;&gt;,_
+_        key: K): LinkedList&lt;T&gt;_
+_-appendAll(dst: LinkedList&lt;T&gt;, src: LinkedList&lt;T&gt;): void_
+_-fields(line: String, expected: int): String[]_
+_+parseDateTime(text: String): IDateTime_
++loadRidersFromCSV(ridersFilePath: String): int
+-addRidersMedianFirst(a: Object[], lo: int, hi: int): int
+_-toArray(list: LinkedList&lt;T&gt;, n: int): Object[]_
++loadDriversFromCSV(driversFilePath: String): int
+-addDriversMedianFirst(a: Object[], lo: int, hi: int): int
++loadRidesFromCSV(ridesFilePath: String): int
+-rebuildRideIdIndex(): void
+-insertRidesMedianFirst(a: Object[], lo: int, hi: int): void
++addRider(rider: IRider): boolean
++searchRiderById(riderId: int): IRider
++searchRidersByName(fullName: String): LinkedList&lt;IRider&gt;
++searchRidersByHomeCity(homeCity: String): LinkedList&lt;IRider&gt;
++getAllRiders(): LinkedList&lt;IRider&gt;
++removeRider(riderId: int): boolean
++addDriver(driver: IDriver): boolean
++searchDriverById(driverId: int): IDriver
++searchDriversByVehicleType(vehicleType: VehicleType): LinkedList&lt;IDriver&gt;
++getAllDrivers(): LinkedList&lt;IDriver&gt;
++removeDriver(driverId: int): boolean
+_-emptyText(s: String): boolean_
+-indexRide(ride: IRide): void
+-deleteRide(ride: IRide): void
++schedulePrivateRide(pickupLocation: String,
+        dropoffLocation: String, timeSlot: ITimeSlot,
+        riderId: int, driverId: int): int
++scheduleSharedRide(pickupLocation: String,
+        dropoffLocation: String, timeSlot: ITimeSlot,
+        riderIds: int[], driverId: int): int
++cancelRide(rideId: int): boolean
++searchRidesByPickupLocation(pickupLocation: String): LinkedList&lt;IRide&gt;
++searchRidesByRiderName(riderName: String): LinkedList&lt;IRide&gt;
++getSharedRideParticipants(rideId: int): LinkedList&lt;IRider&gt;
++getAllRidesAlphabetically(): LinkedList&lt;IRide&gt;
++searchRidesByPickupTimeRange(from: IDateTime,
+        to: IDateTime): LinkedList&lt;IRide&gt;
++findAvailableDrivers(timeSlot: ITimeSlot,
+        vehicleType: VehicleType): LinkedList&lt;IDriver&gt;
++nbKeyCompRiderById(riderId: int): int
++indexSize(index: IndexName): int
++indexHeight(index: IndexName): int
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1230</x>
+      <y>1330</y>
+      <w>540</w>
+      <h>530</h>
+    </coordinates>
+    <panel_attributes>«interface»
+IRideSharingSystem
+--
++loadRidersFromCSV(ridersFilePath: String): int
++loadDriversFromCSV(driversFilePath: String): int
++loadRidesFromCSV(ridesFilePath: String): int
++addRider(rider: IRider): boolean
++searchRiderById(riderId: int): IRider
++searchRidersByName(fullName: String): LinkedList&lt;IRider&gt;
++searchRidersByHomeCity(homeCity: String): LinkedList&lt;IRider&gt;
++getAllRiders(): LinkedList&lt;IRider&gt;
++removeRider(riderId: int): boolean
++addDriver(driver: IDriver): boolean
++searchDriverById(driverId: int): IDriver
++searchDriversByVehicleType(vehicleType: VehicleType): LinkedList&lt;IDriver&gt;
++getAllDrivers(): LinkedList&lt;IDriver&gt;
++removeDriver(driverId: int): boolean
++schedulePrivateRide(pickupLocation: String,
+        dropoffLocation: String, timeSlot: ITimeSlot,
+        riderId: int, driverId: int): int
++scheduleSharedRide(pickupLocation: String,
+        dropoffLocation: String, timeSlot: ITimeSlot,
+        riderIds: int[], driverId: int): int
++cancelRide(rideId: int): boolean
++searchRidesByPickupLocation(pickupLocation: String): LinkedList&lt;IRide&gt;
++searchRidesByRiderName(riderName: String): LinkedList&lt;IRide&gt;
++getSharedRideParticipants(rideId: int): LinkedList&lt;IRider&gt;
++getAllRidesAlphabetically(): LinkedList&lt;IRide&gt;
++searchRidesByPickupTimeRange(from: IDateTime,
+        to: IDateTime): LinkedList&lt;IRide&gt;
++findAvailableDrivers(timeSlot: ITimeSlot,
+        vehicleType: VehicleType): LinkedList&lt;IDriver&gt;
++nbKeyCompRiderById(riderId: int): int
++indexSize(index: IndexName): int
++indexHeight(index: IndexName): int
+fontsize=11</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>195</x>
+      <y>220</y>
+      <w>20</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;210.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>605</x>
+      <y>260</y>
+      <w>20</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;170.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1050</x>
+      <y>220</y>
+      <w>20</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;210.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1505</x>
+      <y>190</y>
+      <w>20</w>
+      <h>250</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;240.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1940</x>
+      <y>290</y>
+      <w>20</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;140.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2380</x>
+      <y>230</y>
+      <w>20</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2785</x>
+      <y>220</y>
+      <w>20</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;210.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3195</x>
+      <y>280</y>
+      <w>20</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;150.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>360</x>
+      <y>910</y>
+      <w>120</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;110.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1850</x>
+      <y>910</y>
+      <w>120</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;110.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1100</x>
+      <y>1400</y>
+      <w>140</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>130.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>800</x>
+      <y>510</y>
+      <w>70</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;60.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>370</x>
+      <y>500</y>
+      <w>70</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>60.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1700</x>
+      <y>495</y>
+      <w>70</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>60.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2140</x>
+      <y>515</y>
+      <w>70</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;60.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>310</x>
+      <y>170</y>
+      <w>160</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>150.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>760</x>
+      <y>170</y>
+      <w>190</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;180.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1580</x>
+      <y>155</y>
+      <w>260</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>250.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2060</x>
+      <y>175</y>
+      <w>170</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1098</x>
+      <y>98</y>
+      <w>790</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=driver</panel_attributes>
+    <additional_attributes>780.0;32.0;780.0;10.0;10.0;10.0;10.0;32.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>241</x>
+      <y>84</y>
+      <w>1284</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=rider</panel_attributes>
+    <additional_attributes>1274.0;46.0;1274.0;10.0;10.0;10.0;10.0;46.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>172</x>
+      <y>70</y>
+      <w>2228</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=2..*
+r2=riders</panel_attributes>
+    <additional_attributes>2218.0;60.0;2218.0;10.0;10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2012</x>
+      <y>56</y>
+      <w>768</w>
+      <h>84</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=timeSlot</panel_attributes>
+    <additional_attributes>10.0;74.0;10.0;10.0;758.0;10.0;758.0;74.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2835</x>
+      <y>42</y>
+      <w>380</w>
+      <h>98</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=2
+r2=start, end</panel_attributes>
+    <additional_attributes>10.0;88.0;10.0;10.0;370.0;10.0;370.0;88.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>714</x>
+      <y>260</y>
+      <w>1162</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=0..*
+r2=schedule</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;1152.0;50.0;1152.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>925</x>
+      <y>600</y>
+      <w>20</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=vehicleType</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>870</x>
+      <y>910</y>
+      <w>120</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=root, current</panel_attributes>
+    <additional_attributes>10.0;10.0;110.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2120</x>
+      <y>910</y>
+      <w>120</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=head, current</panel_attributes>
+    <additional_attributes>10.0;10.0;110.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>665</x>
+      <y>1170</y>
+      <w>180</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
+m2=9
+r2=indexes</panel_attributes>
+    <additional_attributes>170.0;160.0;170.0;100.0;10.0;100.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>990</x>
+      <y>1050</y>
+      <w>535</w>
+      <h>290</h>
+    </coordinates>
+    <panel_attributes>lt=.&gt;
+«use»</panel_attributes>
+    <additional_attributes>10.0;280.0;10.0;240.0;525.0;240.0;525.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>430</x>
+      <y>1351</y>
+      <w>140</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=.&gt;
+«create»</panel_attributes>
+    <additional_attributes>10.0;10.0;130.0;10.0</additional_attributes>
+  </element>
+</diagram>
