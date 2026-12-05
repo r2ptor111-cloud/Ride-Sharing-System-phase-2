@@ -1,4 +1,4 @@
-// Common part of private and shared rides. A ride never changes after it is created.
+
 public abstract class Ride implements IRide {
     private final int rideId;
     private final String pickupLocation;
@@ -42,12 +42,12 @@ public abstract class Ride implements IRide {
 
     public abstract boolean hasRider(int riderId);
 
-    // Rides are compared by ride ID.
+ 
     public int compareTo(IRide other) {
         return Integer.compare(rideId, other.getRideId());
     }
 
-    // The part of toString that private and shared rides have in common.
+   
     protected String baseString() {
         return "ID: " + rideId + ", From: " + pickupLocation + ", To: " + dropoffLocation
                 + ", Time: " + timeSlot.getStart().format() + " - " + timeSlot.getEnd().format()
