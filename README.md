@@ -123,8 +123,10 @@ The tests are not part of the LMS submission (`SystemTest` uses `java.util` for 
 
 | Name | Student ID |
 |---|---|
-| _Student 1_ | _ID_ |
-| _Student 2_ | _ID_ |
-| _Student 3_ | _ID_ |
+| Abdulrahman Alsadiq Almuarafi | 446109484 |
+| Abdulrahman Ahmed Mohammed Albakoush | 446109795 |
+| Faisal Alomair | 447105536 |
 
 Instructor: Dr. Mohammed Al-Dhelaan.
+
+`List`, `LinkedList`, `Node` and `DateTime` are our Phase 1 classes, reused unchanged.

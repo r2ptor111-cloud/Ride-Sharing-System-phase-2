@@ -110,29 +110,10 @@ public class RideSharingSystem implements IRideSharingSystem {
         return f;
     }
 
-    // Reads a date/time written as MM/DD/YYYY HH:MM. Throws IllegalArgumentException if the
-    // text has another format (DateTime itself checks the ranges).
+    // Reads a date/time written as MM/DD/YYYY HH:MM, using DateTime.parse from our Phase 1.
+    // Throws IllegalArgumentException if the text is not a valid date/time.
     public static IDateTime parseDateTime(String text) {
-        text = text.trim();
-        if (text.length() != 16)
-            throw new IllegalArgumentException("Date/time must be MM/DD/YYYY HH:MM");
-        for (int pos = 0; pos < 16; pos++) {
-            char ch = text.charAt(pos);
-            boolean ok;
-            if (pos == 2 || pos == 5)
-                ok = ch == '/';
-            else if (pos == 10)
-                ok = ch == ' ';
-            else if (pos == 13)
-                ok = ch == ':';
-            else
-                ok = ch >= '0' && ch <= '9';
-            if (!ok)
-                throw new IllegalArgumentException("Date/time must be MM/DD/YYYY HH:MM");
-        }
-        return new DateTime(Integer.parseInt(text.substring(6, 10)), Integer.parseInt(text.substring(0, 2)),
-                Integer.parseInt(text.substring(3, 5)), Integer.parseInt(text.substring(11, 13)),
-                Integer.parseInt(text.substring(14, 16)));
+        return DateTime.parse(text);
     }
 
     // Line format: id,name,email,phone,homeCity
