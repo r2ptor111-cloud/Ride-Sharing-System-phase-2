@@ -94,39 +94,4 @@ Date/times are entered as `MM/DD/YYYY HH:MM`.
 The ID indexes are chains with normal loading because the IDs arrive in increasing order;
 the report (question 3) explains this and the balanced loading.
 
-## Testing (the easy way)
 
-On Windows, **double-click `run_tests.bat`**. It compiles everything and runs two tests:
-
-1. **`test/DemoTest.java`**: types a full menu session into `Main` for you (all 12 options:
-   searches, schedules, adding riders and rides, an overlapping ride, a ride that starts exactly
-   when another ends, cancel, cascading remove, ...) and prints `[PASS]` / `[FAIL]` for each of
-   28 steps.
-2. **`test/SystemTest.java`**: 20,000 random operations compared with a simple reference model.
-
-You should see `ALL 28 DEMO STEPS PASSED` and `ALL CHECKS PASSED`.
-
-To use the menu yourself, double-click **`run_menu.bat`** (or **`run_menu_balanced.bat`** for the bonus).
-
-From a terminal instead:
-
-```bash
-javac -d out src/*.java
-javac -d test-out -cp out test/DemoTest.java test/SystemTest.java
-java -cp out:test-out DemoTest       # on Windows use "out;test-out"
-java -cp out:test-out SystemTest
-```
-
-The tests are not part of the LMS submission (`SystemTest` uses `java.util` for its reference model).
-
-## Team
-
-| Name | Student ID |
-|---|---|
-| Abdulrahman Alsadiq Almuarafi | 446109484 |
-| Abdulrahman Ahmed Mohammed Albakoush | 446109795 |
-| Faisal Alomair | 447105536 |
-
-Instructor: Dr. Mohammed Al-Dhelaan.
-
-`List`, `LinkedList`, `Node` and `DateTime` are our Phase 1 classes, reused unchanged.
