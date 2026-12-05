@@ -1,4 +1,4 @@
-// One node of the generic BST: a key, its data, and links to the two children.
+
 public class BSTNode<K extends Comparable<K>, T> {
     public K key;
     public T data;
